@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arseniy Yamniy — CV</title>
+<style>
+  :root { --accent: #3873b3; --bg: #eef0f3; --panel: #fff; --fg: #1d2330; --muted: #6b7280; --line: #e3e5e8; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 14px/1.5 "Noto Sans", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header .brand { font-weight: 600; font-size: 15px; }
+  header .hint { color: var(--muted); font-size: 12px; }
+  header .spacer { flex: 1; }
+  .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .langs button { border: none; border-radius: 0; background: #fff; color: var(--fg); padding: 6px 12px; font-weight: 500; }
+  .langs button + button { border-left: 1px solid var(--line); }
+  .langs button.active { background: var(--accent); color: #fff; }
+  .langs button { position: relative; }
+  .langs button:not(.ready)::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: #c9ced6; animation: pulse 1.2s infinite ease-in-out; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  button, a.btn { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; padding: 6px 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  a.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+  .layout { flex: 1; display: grid; grid-template-columns: minmax(360px, 42%) 1fr; min-height: 0; }
+  .layout.collapsed { grid-template-columns: 1fr; }
+  .layout.collapsed .data { display: none; }
+  #theme { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--fg); }
+  #panel-toggle { background: #fff; color: var(--fg); border-color: var(--line); }
+  #panel-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .note { background: #e8eff7; color: #2b5687; border-radius: 6px; padding: 8px 12px; margin: 0 0 12px; }
+  .data { overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 20px 24px 40px; }
+  .preview { overflow: auto; position: relative; padding: 24px; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .tabs button { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); border-radius: 0; padding: 6px 10px; }
+  .tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  #tab-source { display: none; margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre; overflow: auto; background: #1e1e1e; color: #d4d4d4; border-radius: 8px; padding: 14px; }
+  .show-source #tab-fields { display: none; }
+  .show-source #tab-source { display: block; }
+
+  .field { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .field .k { color: var(--muted); font: 12px ui-monospace, monospace; padding-top: 2px; }
+  .field .v { word-break: break-word; }
+  .field .v a { color: var(--accent); text-decoration: none; }
+  .field .v a:hover { text-decoration: underline; }
+  .person h2 { margin: 0; font-size: 24px; font-weight: 600; }
+  .person .role { color: var(--accent); font-size: 15px; margin-bottom: 12px; }
+
+  details.section { margin-top: 18px; }
+  details.section > summary { cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  details.section > summary::before { content: "▸"; font-size: 12px; transition: transform .15s; }
+  details.section[open] > summary::before { transform: rotate(90deg); }
+  details.section > summary::-webkit-details-marker { display: none; }
+
+  .entry { margin: 10px 0 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; }
+  .entry .top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .entry .title { font-weight: 600; }
+  .entry .dates { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .entry .org { color: var(--muted); font-size: 13px; }
+  .entry ul { margin: 6px 0 0; padding-left: 18px; }
+  .entry li { margin: 2px 0; }
+  .entry p { margin: 6px 0 0; }
+  .item { display: grid; grid-template-columns: 110px 1fr; gap: 8px; padding: 4px 0 4px 4px; }
+  .item .k { color: var(--muted); }
+  .lead { margin: 8px 0 0 4px; }
+  code { font: 12px ui-monospace, monospace; background: #f1f3f5; padding: 1px 4px; border-radius: 3px; }
+
+  #pages { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  #pages .page { position: relative; max-width: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+  #pages canvas { display: block; background: #fff; max-width: 100%; height: auto; }
+  #pages .page a { position: absolute; display: block; }
+  #pages .page a:hover { background: rgba(53,104,170,.12); outline: 1px solid rgba(53,104,170,.35); border-radius: 2px; }
+  #status { margin: 40px auto; max-width: 420px; text-align: center; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px 24px; }
+  #status[hidden] { display: none !important; }
+  #status .bar { height: 4px; margin: 14px auto 0; background: #dde1e6; border-radius: 2px; overflow: hidden; }
+  #status .bar i { display: block; height: 100%; width: 30%; background: var(--accent); animation: slide 1.2s infinite ease-in-out; }
+  #status small { display: block; margin-top: 10px; font-size: 12px; }
+  #status .time { margin-top: 8px; font: 500 13px/1 ui-monospace, monospace; color: var(--fg); font-variant-numeric: tabular-nums; }
+  #status .bar.determinate i { animation: none; transition: width .25s linear; }
+  #stale { margin: 0 auto 16px; max-width: 860px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 16px; background: #fffbe6; border: 1px solid #f0d77a; border-radius: 10px; color: #6b5a12; font-size: 13px; }
+  #stale[hidden] { display: none; }
+  #status.compact { margin: 0 auto 16px; padding: 10px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; text-align: left; max-width: 860px; }
+  #status.compact .time { margin: 0; }
+  #status.compact .bar { grid-column: 1 / -1; margin: 4px 0 0; width: 100%; }
+  #status.compact small { display: none; }
+  .ed { outline: none; border-radius: 3px; padding: 0 1px; min-width: 1ch; display: inline; cursor: text; }
+  .ed:hover { background: #f3f6fb; box-shadow: 0 0 0 1px #dfe6f1; }
+  .ed:focus { background: #fffbe6; box-shadow: 0 0 0 1px #f0d77a; }
+  .ed:empty::before { content: "…"; color: #b6bcc6; }
+  .entry .top .ed.title { font-weight: 600; }
+  .entry .top .ed.dates { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  a.ext { color: var(--accent); text-decoration: none; font-size: 12px; margin-left: 4px; }
+  .editbar { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 12px; color: var(--muted); background: #f6f8fb; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+  .editbar button { padding: 3px 10px; font-size: 12px; background: #fff; color: var(--accent); }
+  .editbar button[hidden] { display: none; }
+  .editbar .actions { display: flex; gap: 6px; }
+  .editbar button.primary { background: var(--accent); color: #fff; }
+  @keyframes slide { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+  #log { display: none; white-space: pre-wrap; font: 11px ui-monospace, monospace; background: #fff; padding: 12px; border: 1px solid var(--line); max-height: 60vh; overflow: auto; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .data { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">Arseniy Yamniy · CV</div>
+    <div class="hint" id="hint"></div>
+  </div>
+  <div class="spacer"></div>
+  <select id="theme" title="LaTeX colour scheme"></select>
+  <button id="panel-toggle" aria-pressed="false"></button>
+  <div class="langs" id="langs"></div>
+  <a class="btn" id="download" aria-disabled="true">Download PDF</a>
+</header>
+
+<div class="layout collapsed" id="layout">
+  <aside class="data" id="data">
+    <div class="tabs">
+      <button class="active" data-tab="fields" id="tab-btn-fields">Fields</button>
+      <button data-tab="source" id="tab-btn-source">LaTeX source</button>
+    </div>
+    <div id="tab-fields"></div>
+    <pre id="tab-source"></pre>
+  </aside>
+  <section class="preview">
+    <div id="status"><div id="status-text"></div><div class="time" id="status-time"></div><div class="bar" id="status-bar"><i></i></div><small id="status-note"></small></div>
+    <div id="stale" hidden><span id="stale-text"></span><button id="rebuild-top"></button></div>
+    <div id="pages"></div>
+    <pre id="log"></pre>
+  </section>
+</div>
+
+<script type="module">
+import yaml from 'https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.mjs';
+import { buildTex, fontSetFor, ICON_FONTS, THEMES, DEFAULT_THEME } from './cv-template.mjs';
+
+const LANGS = [['en', 'EN'], ['ru', 'RU'], ['el', 'EL'], ['ja', 'JA']];
+const CODES = LANGS.map(l => l[0]);
+const PRELOAD_ORDER = ['en', 'el', 'ru', 'ja'];
+const BT = new URL('busytex/', location.href).href;
+const PACKAGES = ['texlive-basic', 'ubuntu-texlive-latex-base', 'ubuntu-texlive-latex-recommended', 'ubuntu-texlive-latex-extra', 'ubuntu-texlive-fonts-recommended'].map(p => BT + p + '.js');
+const DEFAULT_MS = { init: 25000, render: 2500, en: 13000, ru: 14000, el: 14000, ja: 15000 };
+
+const $ = id => document.getElementById(id);
+const contents = {};
+const edits = {};
+const pdfs = {};
+const failedTex = {};
+const fontCache = {};
+const prebuiltPending = new Set(CODES);
+let current = null;
+let initialized = false;
+let engine = null;
+let displayed = null;
+const wantTex = {};
+const lastPdf = {};
+let rendering = null;
+let ticker = null;
+let viewStartedAt = performance.now();
+let bundleFiles = null;
+
+const cvOf = l => edits[l] ?? contents[l];
+let theme = DEFAULT_THEME;
+const texOf = l => buildTex(cvOf(l), theme);
+const pdfFor = l => pdfs[l]?.get(texOf(l));
+const ui = () => cvOf(current).ui;
+const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const html = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+const isPlaceholder = v => /^\[.*\]$/.test(String(v ?? ''));
+const getPath = (obj, path) => path.split('.').reduce((o, k) => o?.[k], obj);
+const setPath = (obj, path, value) => {
+  const keys = path.split('.');
+  const last = keys.pop();
+  keys.reduce((o, k) => o[k], obj)[last] = value;
+};
+
+const pdfjs = import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(lib => {
+  lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+  return lib;
+});
+
+$('langs').innerHTML = LANGS.map(([code, label]) => `<button data-lang="${code}">${label}</button>`).join('');
+$('langs').onclick = e => { const l = e.target.dataset.lang; if (l && l !== current) selectLang(l); };
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  $('data').classList.toggle('show-source', b.dataset.tab === 'source');
+});
+setupEditing();
+$('theme').innerHTML = Object.entries(THEMES).map(([k, t]) => `<option value="${k}">${t.label}</option>`).join('');
+$('theme').value = theme;
+$('theme').onchange = () => {
+  theme = $('theme').value;
+  $('tab-source').textContent = texOf(current);
+  refresh();
+};
+$('panel-toggle').onclick = () => {
+  const open = $('layout').classList.toggle('collapsed') === false;
+  $('panel-toggle').classList.toggle('active', open);
+  $('panel-toggle').setAttribute('aria-pressed', String(open));
+  if (displayed) showPdf(displayed.lang, displayed.bytes);
+};
+
+const requested = new URLSearchParams(location.search).get('lang')
+  || localStorage.getItem('cv-lang')
+  || (CODES.find(l => navigator.language?.startsWith(l)) ?? 'en');
+current = CODES.includes(requested) ? requested : 'en';
+init();
+
+async function init() {
+  const manifestP = fetch('prebuilt/manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  await Promise.all(CODES.map(async l => {
+    contents[l] = yaml.load(await (await fetch(`content/${l}.yaml`, { cache: 'no-cache' })).text());
+  }));
+  selectLang(current);
+  const manifest = await manifestP;
+  await Promise.all(CODES.map(async l => {
+    try {
+      const tex = buildTex(contents[l]);
+      if (!manifest[l] || manifest[l] !== await sha256(tex)) return;
+      const r = await fetch(`prebuilt/${l}.pdf`, { cache: 'no-cache' });
+      if (r.ok) store(l, tex, new Uint8Array(await r.arrayBuffer()));
+    } finally {
+      prebuiltPending.delete(l);
+      if (l === current) refresh();
+    }
+  }));
+  initialized = true;
+  refresh();
+  schedule();
+}
+
+function selectLang(lang) {
+  current = lang;
+  localStorage.setItem('cv-lang', lang);
+  history.replaceState(null, '', `?lang=${lang}`);
+  document.querySelectorAll('#langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const u = ui();
+  document.documentElement.lang = lang;
+  $('hint').textContent = u.hint;
+  $('tab-btn-fields').textContent = u.fields;
+  $('panel-toggle').textContent = '✎ ' + u.edit;
+  $('tab-btn-source').textContent = u.source;
+  $('download').textContent = u.download;
+  renderFields();
+  refresh();
+}
+
+function refresh() {
+  const l = current;
+  const tex = texOf(l);
+  $('tab-source').textContent = tex;
+  updateEditUi();
+  const bytes = pdfFor(l);
+  if (bytes) {
+    $('log').style.display = 'none';
+    hideStatus();
+    if (displayed?.bytes !== bytes) showPdf(l, bytes);
+    return;
+  }
+  if (failedTex[l]?.tex === tex) return fail(failedTex[l].log);
+  $('log').style.display = 'none';
+  if (isPending(l)) {
+    if (displayed?.lang !== l) {
+      if (lastPdf[l]) showPdf(l, lastPdf[l]); else clearPreview();
+    }
+    const u = ui();
+    setStatus(edits[l] ? u.rebuilding : engine?.runningLang === l ? u.compiling : u.loading);
+    schedule();
+    return;
+  }
+  hideStatus();
+  if (lastPdf[l] && displayed?.bytes !== lastPdf[l]) showPdf(l, lastPdf[l]);
+}
+
+function needsCompile(l) {
+  if (!contents[l] || prebuiltPending.has(l) || pdfFor(l)) return false;
+  const tex = texOf(l);
+  if (failedTex[l]?.tex === tex || engine?.runningTex === tex) return false;
+  return (!edits[l] && theme === DEFAULT_THEME) || wantTex[l] === tex;
+}
+
+function isPending(l) {
+  if (prebuiltPending.has(l)) return !lastPdf[l];
+  return needsCompile(l) || (engine?.runningLang === l && engine.runningTex === texOf(l));
+}
+
+function updateEditUi() {
+  const l = current;
+  const dirty = (!!edits[l] || theme !== DEFAULT_THEME) && !pdfFor(l) && !isPending(l) && failedTex[l]?.tex !== texOf(l);
+  if ($('reset')) $('reset').hidden = !edits[l];
+  if ($('rebuild')) $('rebuild').hidden = !dirty;
+  $('stale').hidden = !dirty;
+}
+
+function rebuild() {
+  wantTex[current] = texOf(current);
+  refresh();
+}
+
+function schedule() {
+  if (!initialized || !CODES.some(needsCompile)) return;
+  engine ??= createEngine();
+  engine.kick();
+}
+
+function store(l, tex, bytes) {
+  (pdfs[l] ??= new Map()).set(tex, bytes);
+  lastPdf[l] = bytes;
+  updateMarks();
+}
+
+function updateMarks() {
+  document.querySelectorAll('#langs button').forEach(b => {
+    const l = b.dataset.lang;
+    b.classList.toggle('ready', !!(contents[l] && pdfFor(l)));
+  });
+}
+
+function renderFields() {
+  const cv = cvOf(current);
+  const p = cv.person, s = cv.sections, u = cv.ui;
+  const ed = (path, cls = '') => `<span class="ed ${cls}" contenteditable="true" spellcheck="false" data-path="${path}">${html(getPath(cv, path))}</span>`;
+  const ext = href => `<a class="ext" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(href)}">↗</a>`;
+  const field = (k, href, prefix = '') => {
+    const v = p[k];
+    if (v == null) return '';
+    return `<div class="field"><div class="k">${k}</div><div class="v">${prefix ? `<span class="flag">${prefix}</span> ` : ''}${ed('person.' + k)}${href && v && !isPlaceholder(v) ? ' ' + ext(href) : ''}</div></div>`;
+  };
+  const section = (title, inner) => `<details class="section" open><summary>${html(title)}</summary>${inner}</details>`;
+  const items = (key, labelKey) => cv[key].map((_, i) =>
+    `<div class="item"><div class="k">${ed(`${key}.${i}.${labelKey}`)}</div><div>${ed(`${key}.${i}.text`)}</div></div>`).join('');
+  const entry = (key, i, orgKey) => {
+    const e = cv[key][i], base = `${key}.${i}`;
+    return `<div class="entry"><div class="top">${ed(base + '.title', 'title')}${ed(base + '.dates', 'dates')}</div>`
+      + `<div class="org">${ed(base + '.' + orgKey)}<span class="sep"> · </span>${ed(base + '.city')}</div>`
+      + (e.bullets ? '<ul>' + e.bullets.map((_, j) => `<li>${ed(`${base}.bullets.${j}`)}</li>`).join('') + '</ul>'
+        : e.text != null ? `<p>${ed(base + '.text')}</p>` : '')
+      + '</div>';
+  };
+
+  let out = `<div class="editbar"><span>${html(u.edit_hint)}</span><span class="actions"><button id="rebuild" class="primary" hidden>${html(u.rebuild)}</button><button id="reset" hidden>${html(u.reset)}</button></span></div>`;
+  out += `<div class="person"><h2>${ed('person.first')} ${ed('person.last')}</h2><div class="role">${ed('person.title')}</div>`
+    + field('address') + field('phone', null, flagEmoji(p.phone_flag))
+    + field('email', `mailto:${p.email}`)
+    + (p.homepage ? field('homepage', `https://${p.homepage}/`) : '')
+    + (p.github ? field('github', `https://github.com/${p.github}`) : '')
+    + field('linkedin', `https://www.linkedin.com/in/${p.linkedin}/`)
+    + field('telegram', `https://t.me/${p.telegram}`) + '</div>';
+  out += section(s.summary, `<p class="lead">${ed('summary')}</p>`);
+  out += section(s.experience, (cv.experience_note != null ? `<p class="note">${ed('experience_note')}</p>` : '') + cv.experience.map((_, i) => entry('experience', i, 'employer')).join(''));
+  out += section(s.skills, items('skills', 'label'));
+  out += section(s.education, cv.education.map((_, i) => entry('education', i, 'school')).join(''));
+  out += section(s.courses, items('courses', 'year'));
+  out += section(s.languages, items('languages', 'label'));
+  $('tab-fields').innerHTML = out;
+  $('stale-text').textContent = u.stale;
+  $('rebuild-top').textContent = u.rebuild;
+  updateEditUi();
+}
+
+function setupEditing() {
+  const box = $('tab-fields');
+  box.addEventListener('focusin', e => {
+    const el = e.target.closest('.ed');
+    if (el) el.textContent = getPath(cvOf(current), el.dataset.path) ?? '';
+  });
+  box.addEventListener('focusout', e => {
+    const el = e.target.closest('.ed');
+    if (el) el.innerHTML = html(getPath(cvOf(current), el.dataset.path));
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.closest('.ed')) { e.preventDefault(); e.target.blur(); }
+  });
+  box.addEventListener('paste', e => {
+    if (!e.target.closest('.ed')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\s*\n\s*/g, ' '));
+  });
+  box.addEventListener('input', e => {
+    const el = e.target.closest('.ed');
+    if (!el) return;
+    edits[current] ??= structuredClone(contents[current]);
+    setPath(edits[current], el.dataset.path, el.innerText.replace(/\s*\n\s*/g, ' '));
+    $('tab-source').textContent = texOf(current);
+    updateEditUi();
+    updateMarks();
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('stale').hidden) rebuild();
+  }, true);
+  box.addEventListener('click', e => {
+    if (e.target.id === 'rebuild') return rebuild();
+    if (e.target.id !== 'reset') return;
+    delete edits[current];
+    renderFields();
+    updateMarks();
+    refresh();
+  });
+  $('rebuild-top').onclick = rebuild;
+}
+
+async function fontFiles(lang) {
+  const names = [...ICON_FONTS, ...fontSetFor(lang).files];
+  return Promise.all(names.map(async name => {
+    fontCache[name] ??= fetch('fonts/' + name).then(r => r.arrayBuffer());
+    return { path: name, contents: new Uint8Array(await fontCache[name]) };
+  }));
+}
+
+function loadBundle() {
+  bundleFiles ??= fetch('texmf-bundle.json').then(r => r.json()).then(bundle => Object.entries(bundle).map(([path, f]) => ({
+    path,
+    contents: 't' in f ? Uint8Array.from(f.t, c => c.charCodeAt(0)) : Uint8Array.from(atob(f.b), c => c.charCodeAt(0)),
+  })));
+  return bundleFiles;
+}
+
+function createEngine() {
+  const worker = new Worker(BT + 'busytex_worker.js');
+  const state = { ready: false, running: null, startedAt: performance.now(), runStartedAt: 0 };
+  loadBundle();
+
+  worker.onmessage = ({ data }) => {
+    if (data.print) console.log('[busytex]', data.print);
+    if (data.exception) return fail(data.exception);
+    if (data.initialized) {
+      state.ready = true;
+      saveDuration('init', performance.now() - state.startedAt);
+      next();
+    }
+    if ('exit_code' in data) {
+      const { lang, tex } = state.running;
+      state.running = null;
+      if (data.pdf && data.exit_code === 0) {
+        saveDuration(lang, performance.now() - state.runStartedAt);
+        store(lang, tex, data.pdf);
+      } else {
+        failedTex[lang] = { tex, log: data.log || 'exit code ' + data.exit_code };
+      }
+      if (lang === current) refresh();
+      next();
+    }
+  };
+  worker.postMessage({
+    busytex_js: BT + 'busytex.js', busytex_wasm: BT + 'busytex.wasm',
+    preload_data_packages_js: PACKAGES, data_packages_js: PACKAGES, texmf_local: [], preload: true, verbose: 'silent',
+  });
+
+  async function next() {
+    if (!state.ready || state.running) return;
+    const lang = [current, ...PRELOAD_ORDER].find(needsCompile);
+    if (!lang) return;
+    const tex = texOf(lang);
+    state.running = { lang, tex };
+    state.runStartedAt = performance.now();
+    if (lang === current) setStatus(edits[lang] ? ui().rebuilding : ui().compiling);
+    const files = [{ path: 'cv.tex', contents: tex }, ...await loadBundle(), ...await fontFiles(lang)];
+    worker.postMessage({ files, main_tex_path: 'cv.tex', bibtex: false, verbose: 'silent', driver: 'xetex_bibtex8_dvipdfmx', data_packages_js: PACKAGES });
+  }
+
+  return {
+    get runningLang() { return state.running?.lang; },
+    get runningTex() { return state.running?.tex; },
+    eta() {
+      const now = performance.now();
+      const elapsed = now - viewStartedAt;
+      const left = (key, since) => Math.max(0, estimate(key) - (now - since));
+      const running = state.running?.lang;
+      let rest;
+      if (rendering?.lang === current) rest = left('render', rendering.since);
+      else if (!state.ready) rest = left('init', state.startedAt) + estimate(current);
+      else if (running === current) rest = left(current, state.runStartedAt);
+      else rest = (running ? left(running, state.runStartedAt) : 0) + estimate(current);
+      if (rendering?.lang !== current) rest += estimate('render');
+      return { elapsed, total: elapsed + rest };
+    },
+    kick: next,
+  };
+}
+
+function clearPreview() {
+  displayed = null;
+  $('pages').innerHTML = '';
+  const dl = $('download');
+  dl.setAttribute('aria-disabled', 'true');
+  dl.removeAttribute('href');
+}
+
+function estimate(key) {
+  return Number(localStorage.getItem('cv-time-' + key)) || DEFAULT_MS[key] || 10000;
+}
+
+function saveDuration(key, ms) {
+  localStorage.setItem('cv-time-' + key, String(Math.round(ms)));
+}
+
+function tick() {
+  if ($('status').hidden || !engine) { clearInterval(ticker); ticker = null; $('status-time').textContent = ''; return; }
+  const { elapsed, total } = engine.eta();
+  const e = Math.floor(elapsed / 1000), tt = Math.ceil(total / 1000);
+  const over = total - elapsed < 300;
+  $('status-time').textContent = over ? `${e} s` : `${e} s / ~${tt} s`;
+  $('status-bar').classList.toggle('determinate', !over);
+  $('status-bar').firstElementChild.style.width = over ? '' : Math.min(100, elapsed / total * 100) + '%';
+}
+
+function setStatus(text) {
+  const st = $('status');
+  if (st.hidden) viewStartedAt = performance.now();
+  st.hidden = false;
+  st.classList.toggle('compact', $('pages').childElementCount > 0);
+  $('status-bar').hidden = false;
+  $('status-text').textContent = text;
+  $('status-note').textContent = engine ? ui().cached : '';
+  ticker ??= setInterval(tick, 250);
+  tick();
+}
+
+function hideStatus() {
+  $('status').hidden = true;
+}
+
+async function showPdf(lang, bytes) {
+  const since = performance.now();
+  rendering = { lang, since };
+  const dl = $('download');
+  dl.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  dl.download = `Arseniy_Yamniy_CV_${lang.toUpperCase()}.pdf`;
+  dl.removeAttribute('aria-disabled');
+  const lib = await pdfjs;
+  const pdf = await lib.getDocument({ data: bytes.slice() }).promise;
+  if (current !== lang) return;
+  const pages = $('pages');
+  const cssWidth = Math.min(pages.clientWidth || 800, 860);
+  const dpr = window.devicePixelRatio || 1;
+  const wraps = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const base = page.getViewport({ scale: 1 }).width;
+    const vp = page.getViewport({ scale: cssWidth / base * dpr });
+    const canvas = document.createElement('canvas');
+    canvas.width = vp.width; canvas.height = vp.height;
+    canvas.style.width = cssWidth + 'px';
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    const wrap = document.createElement('div');
+    wrap.className = 'page';
+    wrap.style.width = cssWidth + 'px';
+    wrap.append(canvas);
+    const cssVp = page.getViewport({ scale: cssWidth / base });
+    for (const a of await page.getAnnotations()) {
+      if (a.subtype !== 'Link' || !a.url) continue;
+      const [x1, y1, x2, y2] = cssVp.convertToViewportRectangle(a.rect);
+      const el = document.createElement('a');
+      el.href = a.url; el.target = '_blank'; el.rel = 'noopener'; el.title = a.url;
+      Object.assign(el.style, { left: Math.min(x1, x2) / cssWidth * 100 + '%', top: Math.min(y1, y2) + 'px', width: Math.abs(x2 - x1) / cssWidth * 100 + '%', height: Math.abs(y2 - y1) + 'px' });
+      wrap.append(el);
+    }
+    wraps.push(wrap);
+  }
+  if (current !== lang) return;
+  pages.replaceChildren(...wraps);
+  displayed = { lang, bytes };
+  if (!$('status').hidden && engine) saveDuration('render', performance.now() - since);
+  rendering = null;
+  if (!isPending(lang)) hideStatus();
+  updateEditUi();
+}
+
+function fail(log) {
+  setStatus(ui().failed);
+  clearInterval(ticker); ticker = null;
+  $('status-time').textContent = '';
+  $('status-bar').hidden = true;
+  $('log').style.display = 'block';
+  $('log').textContent = log;
+}
+
+function flagEmoji(code) {
+  return code ? String.fromCodePoint(...[...code.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65)) : '';
+}
+
+async function sha256(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+window.cvExport = async () => {
+  const out = {};
+  for (const l of CODES) {
+    const tex = buildTex(contents[l]);
+    const bytes = pdfs[l]?.get(tex);
+    if (!bytes) continue;
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    out[l] = { sha: await sha256(tex), pdf: btoa(bin) };
+  }
+  return out;
+};
+</script>
+</body>
+</html>

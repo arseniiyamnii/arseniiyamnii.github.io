@@ -1,0 +1,152 @@
+lang: ru
+label: Русский
+
+ui:
+  download: Скачать PDF
+  fields: Данные
+  source: Исходник LaTeX
+  loading: Загружается движок TeX…
+  compiling: Компиляция XeLaTeX…
+  cached: При первом заходе скачивается движок TeX, дальше он берётся из кэша.
+  failed: Ошибка компиляции LaTeX — лог ниже
+  hint: "Резюме собирается из LaTeX прямо в браузере. «Редактировать» открывает исходные данные."
+  edit: "Редактировать"
+  reset: "Сбросить правки"
+  edit_hint: "Кликни на любой текст, чтобы изменить его; затем нажми «Пересобрать PDF»."
+  rebuilding: "Пересборка с правками…"
+  rebuild: "Пересобрать PDF"
+  stale: "В PDF ещё нет твоих правок."
+
+sections:
+  summary: О себе
+  experience: Опыт работы
+  skills: Навыки
+  education: Образование
+  courses: Курсы
+  languages: Языки
+
+person:
+  first: Арсений
+  last: Ямный
+  title: Тимлид DevOps
+  address: "Минск, Беларусь"
+  phone: "+995 501 44 32 43"
+  phone_flag: GE
+  email: a.y.corporated@gmail.com
+  homepage: arseniiyamnii.github.io
+  github: arseniiyamnii
+  linkedin: arseniiyamnii
+  telegram: arsenyyamny
+
+summary: "DevOps-инженер с опытом 5,5+ лет. Сопровождаю продакшен-инфраструктуру высоконагруженной международной платформы в Google Cloud (GKE): ~130 нод, ~3000 подов и 500+ деплойментов в продакшене, до ~5 тыс. RPS на ingress. Вырос внутри одной компании от джуна до тимлида: с сентября 2026 года руковожу командой из четырёх DevOps-инженеров. Сильная база в Kubernetes, Helm, GitLab CI/CD, наблюдаемости (VictoriaMetrics, Grafana, Loki), потоковой обработке событий (Kafka) и Infrastructure as Code (Pulumi, Terraform, Ansible). Начинал как Python-разработчик, поэтому автоматизирую всё, к чему прикасаюсь."
+
+experience_note: "11+ лет в IT: 6+ лет в штате (из них 5,5+ в DevOps), до этого ~5 лет фриланса в веб-разработке параллельно с учёбой."
+
+experience:
+  - dates: сен 2026 – н. в.
+    title: Тимлид DevOps Engineering Excellence
+    employer: NDA
+    city: Удалённо
+    bullets:
+      - "Руковожу командой из 4 DevOps-инженеров: планирование спринтов, распределение задач, код-ревью, 1:1 и performance review."
+      - "Отвечаю за инженерные стандарты DevOps-направления: CI-контракты, общие Helm-чарты, правила алертинга, ранбуки."
+      - "Развернул 5 Kubernetes-операторов (Kafka, ZooKeeper, ClickHouse, MongoDB, Spark) и стек мониторинга для дочернего направления бизнеса через CI с OIDC-авторизацией; Grafana Cloud управляется через Pulumi."
+      - "Стабилизировал стек наблюдаемости: лимиты и алерты Loki, прогноз заполнения дисков VictoriaMetrics, алерты 5xx по каждому ingress."
+  - dates: окт 2025 – авг 2026
+    title: Senior DevOps-инженер
+    employer: NDA
+    city: Удалённо
+    bullets:
+      - "Вёл инфраструктурную часть перевода основной веб-платформы на новый фронтенд (апр–сен 2026): заменил генерацию ingress на Ansible/Python для ~155 доменов-зеркал Helm-чартом, раскатил canary-релизы сначала в тестинге, затем в продакшене, поднял публичные тестовые и SEO-тестовые домены, переключил 100% трафика и удалил старый инструментарий."
+      - "За полгода поэтапно перевёл основную платформу — самый крупный проект компании — на общий Helm-чарт `backend-application`: ~150 деплойментов, 50 CronJob, ручные и платёжные задачи, pre-install миграции, 9 Argo Rollouts с автопромоутом и 27 автоскейлеров KEDA. Релиз теперь — одно Helm-действие, и выкатки стали заметно стабильнее."
+      - "Добавил в CI страховку для этих деплоев: линтеры env и YAML, проверку имён консьюмеров, вывод логов подов при неудачной раскатке, исправленный откат Helm и review-стенды на новых чартах."
+      - "Создал Helm-чарт `frontend-application` для Node.js-приложений и перевёл на него фронтенд; настроил HPA под весь продакшен-трафик и алерты на падение трафика нового API."
+      - "Навёл порядок в алертинге: удалил дублирующиеся и устаревшие правила (алертов стало на ~40% меньше), выразил лаг Kafka во времени, подстроил флапающие алерты и направил алерты платежей, интеграций, партнёрской аналитики и админки (лаг Kafka, RabbitMQ, RoadRunner, Temporal, OOM, джобы) напрямую командам-владельцам."
+      - "Масштабировал общие платформенные сервисы: кластер VictoriaMetrics (~4 млн активных рядов, ~240 тыс. сэмплов/с), Loki (~700 ГБ логов в сутки), Sentry, Temporal; добавил собственные железные GitLab-раннеры на Proxmox и вывел раннеры из региона с ограничениями."
+      - "Усилил защиту доступа к данным: валидация схем в Schema Registry и разделение PostgreSQL по окружениям."
+  - dates: сен 2023 – окт 2025
+    title: DevOps-инженер (Middle)
+    employer: NDA
+    city: Удалённо
+    bullets:
+      - "Построил выделенный кластер Strimzi Kafka со Schema Registry (Avro, совместимость full-transitive) и без простоя перевёл на него основную и партнёрскую платформы (~100 топиков): данные временно писались в оба кластера, после чего консьюмеры просто переключились; вынес топики в отдельный репозиторий-контракт (topics as code)."
+      - "Спроектировал переиспользуемый Helm-чарт `monitoring-alerts` (PostgreSQL, Redis, RabbitMQ, лаг Kafka, Kafka Connect, 5xx по хостам) — раскатан в 50+ неймспейсах; разделил общий канал алертов на топики Telegram-форума по командам (DevOps, DBA, аналитика, партнёрка, сайт), что сократило шум для каждой команды до 90%."
+      - "С нуля построил аналитический стек: конвейер поведенческой аналитики Snowplow — от нуля до полного продакшен-трафика (коллектор, GeoIP-обогащение, Kafka, PostgreSQL), кластер ClickHouse для аналитиков (сейчас ~10 ТБ) с ZooKeeper и разграничением доступа, Metabase в HA с бэкапами PostgreSQL, Airflow с dbt."
+      - "Полностью автоматизировал сертификаты доменов-зеркал: вместо одного общего сертификата на все домены (собирался в CI и загружался вручную, ~15 минут) — отдельный сертификат Let's Encrypt на каждый домен; выпускаются параллельно и сами загружаются в анти-DDoS провайдера: безопаснее, а десятки сертификатов собираются за то же время, что один. Плюс генерация ingress, обнаружение заблокированных доменов, ежечасная проверка сроков и отчёты в Telegram."
+      - "Расширил наблюдаемость: алерты и дашборды по квотам GCP, алерты Cloud SQL (подключения, FDW, слоты репликации), recording rules Loki для ошибок приложений, внешние blackbox-пробы с алертами на истечение SSL, дашборды инцидентов для разборов."
+      - "Унифицировал доставку: общие шаблоны GitLab CI, которые сейчас используют 150+ репозиториев (сборка образов по git-тегам, деплой Helm, функции для Kafka), единый шаблонный IP-whitelist для десятков сервисов, сервисные аккаунты GCP IAM для CI по неймспейсам."
+      - "Сопровождал 20+ платформенных сервисов и Kubernetes-операторов (Vault, Harbor, Sentry, Temporal, cert-manager, ChartMuseum, Coroot, imgproxy; операторы Kafka, PostgreSQL, MongoDB, RabbitMQ, Redis, ZooKeeper, Elasticsearch, Cassandra, ClickHouse): обновления, подбор ресурсов и хранилища, доступы и IP-whitelist."
+  - dates: май 2021 – авг 2023
+    title: DevOps-инженер (Junior)
+    employer: NDA
+    city: Екатеринбург / удалённо
+    bullets:
+      - "С нуля построил корпоративный VPN (сейчас ~90 пользователей): Ansible-роль OpenVPN, Terraform (позже Pulumi), автоматическая рассылка конфигов; персональные SSH-ключи и туннели для доступа из регионов с ограничениями; reverse proxy, через который разработчики открывают локальные сборки на общем домене через VPN."
+      - "Перевёл CI сервисов на общие шаблоны GitLab CI: уникальные теги образов, линтеры YAML и Python, GitLab Agent для Kubernetes в ~20 проектах."
+      - "Развернул первый Kafka-стек (Strimzi, Kafka Connect, Kafka UI); перевёл оператор ClickHouse на Helm и поддерживал собственный инструмент бэкапов ClickHouse."
+      - Поднял внешний сервер мониторинга (Prometheus, Grafana, Blackbox) на Ansible; написал свой Redis-экспортер и алерты на OOM, лимиты ресурсов и CPU steal.
+  - dates: июн 2020 – фев 2021
+    title: Python-разработчик
+    employer: SkyDNS
+    city: Екатеринбург, Россия
+    text: >-
+      Облачный сервис DNS-фильтрации и интернет-безопасности. Перевёл проект на docker-compose для
+      локальной разработки и написал сервис парсинга данных из NoSQL. Работа с Docker и Kubernetes
+      здесь привела меня в DevOps.
+  - dates: 2015 – май 2020
+    title: Full-stack-разработчик (фриланс)
+    employer: Самозанятость
+    city: ""
+    text: >-
+      Создавал и поддерживал сайты на WordPress и ModX (PHP); автоматизировал рутинные процессы
+      рекламного агентства на Python и Bash; администрирование сайтов и SEO.
+
+skills:
+  - label: "Облако и K8s"
+    text: "Google Cloud (GKE, IAM, Cloud SQL, GCS), Kubernetes, Helm, Argo Rollouts, KEDA, cert-manager, Harbor, ChartMuseum"
+  - label: "K8s-операторы"
+    text: "Strimzi (Kafka), Altinity (ClickHouse), Zalando (PostgreSQL), MongoDB, RabbitMQ, Redis, ZooKeeper, Elasticsearch, Cassandra"
+  - label: "Linux и железо"
+    text: "Linux (Debian/Ubuntu), Proxmox, systemd, SSH, Nginx, OpenVPN"
+  - label: "CI/CD и IaC"
+    text: "GitLab CI/CD, GitLab Agent, GitLab Runner, Git, Pulumi (Python), Terraform, Ansible, Docker, docker-compose"
+  - label: "Наблюдаемость"
+    text: "VictoriaMetrics, Prometheus, Grafana, Grafana Cloud, Alertmanager, Loki, Promtail, Sentry, Coroot, Blackbox exporter, pgwatch2, собственные экспортеры"
+  - label: "Данные и очереди"
+    text: "Kafka, Kafka Connect, Schema Registry (Avro), ClickHouse, PostgreSQL (Cloud SQL), Redis, RabbitMQ, MongoDB, Cassandra"
+  - label: "Платформа данных"
+    text: "Airflow, dbt, Spark, Temporal, Metabase, Snowplow, DataLens"
+  - label: "Сети"
+    text: "NGINX Ingress, Traefik, Cloudflare, CDN/анти-DDoS, Let's Encrypt, Vault, OIDC, IP-whitelist"
+  - label: "Программирование"
+    text: "Python, Bash, PHP"
+  - label: Управление
+    text: Руководство командой, планирование спринтов, код-ревью, 1:1, performance review
+
+education:
+  - dates: 2018 – 2019
+    title: Программная инженерия (1 год, не окончено)
+    school: Уральский государственный технический университет
+    city: Екатеринбург
+  - dates: 2014 – 2017
+    title: Прикладная информатика (3 года, не окончено)
+    school: Московский государственный университет экономики, статистики и информатики (МЭСИ)
+    city: Москва
+
+courses:
+  - year: "2022"
+    text: "Udemy: подготовка к экзамену Certified Kubernetes Administrator (CKA) с практическими тестами"
+  - year: "2022"
+    text: "Udemy: Docker Mastery with Kubernetes + Swarm"
+
+languages:
+  - label: Русский
+    text: Родной
+  - label: Английский
+    text: "Upper-Intermediate (B2): свободно общаюсь, рабочая коммуникация на английском"
+  - label: Белорусский
+    text: "Средний (B1)"
+  - label: Греческий
+    text: "Изучаю (начальный уровень)"
+  - label: Японский
+    text: "Начальный (A1)"

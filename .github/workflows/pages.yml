@@ -1,0 +1,45 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  BUSYTEX_TAG: build_wasm_4499aa69fd3cf77ad86a47287d9a5193cf5ad993_7936974349_1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch BusyTeX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/busytex
+          gh release download "$BUSYTEX_TAG" -R busytex/busytex -D site/busytex \
+            -p 'busytex*' -p texmf.cnf -p updmap.cfg -p dvipdfmx.cfg \
+            -p 'texlive-basic.js' -p 'texlive-basic.data' \
+            -p 'ubuntu-texlive-latex-base.*[sa]' -p 'ubuntu-texlive-latex-recommended.*[sa]' \
+            -p 'ubuntu-texlive-latex-extra.*[sa]' -p 'ubuntu-texlive-fonts-recommended.*[sa]'
+          rm -f site/busytex/*.txt
+          ls -la site/busytex
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
