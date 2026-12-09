@@ -3,13 +3,13 @@ label: 日本語
 
 ui:
   download: PDFをダウンロード
-  fields: データ
+  fields: 項目
   source: LaTeXソース
   loading: TeXエンジンを読み込み中…
   compiling: XeLaTeXでコンパイル中…
   cached: 初回はTeXエンジンをダウンロードします。2回目以降はキャッシュから読み込みます。
   failed: LaTeXのコンパイルに失敗しました — 下のログをご覧ください
-  hint: "この履歴書はブラウザ上でLaTeXからコンパイルされています。「編集」で元データを開けます。"
+  hint: "この職務経歴書はブラウザ上でLaTeXからコンパイルされています。「編集」で元データを開けます。"
   edit: "編集"
   reset: "編集をリセット"
   edit_hint: "テキストをクリックすると編集できます。編集後に「PDFを再生成」を押してください。"
@@ -18,7 +18,7 @@ ui:
   stale: "PDFにはまだ編集内容が反映されていません。"
 
 sections:
-  summary: 概要
+  summary: 職務要約
   experience: 職務経歴
   skills: スキル
   education: 学歴
@@ -38,9 +38,9 @@ person:
   linkedin: arseniiyamnii
   telegram: arsenyyamny
 
-summary: "Google Cloud（GKE）上で稼働する高負荷な国際プラットフォームの本番インフラを5.5年以上運用してきたDevOpsエンジニアです（本番環境：約130ノード、約3,000 Pod、500以上のDeployment、ingressで最大約5,000 RPS）。同じ会社でジュニアからチームリードへと成長し、2026年9月からは4名のDevOpsエンジニアのチームを率いています。Kubernetes、Helm、GitLab CI/CD、オブザーバビリティ（VictoriaMetrics、Grafana、Loki）、イベントストリーミング（Kafka）、Infrastructure as Code（Pulumi、Terraform、Ansible）に強みがあります。Pythonエンジニアとしてキャリアを始めたため、触れるものはすべて自動化します。"
+summary: "Google Cloud（GKE）上で稼働する高負荷な国際プラットフォームの本番インフラを5.5年以上運用してきたDevOpsエンジニアです（本番環境：約130ノード、約3,000 Pod、500以上のDeployment、ingressで最大約5,000 RPS）。同じ会社でジュニアからチームリードへと成長し、2026年9月からは4名のDevOpsエンジニアのチームを率いています。Kubernetes、Helm、GitLab CI/CD、オブザーバビリティ（VictoriaMetrics、Grafana、Loki）、イベントストリーミング（Kafka）、Infrastructure as Code（Pulumi、Terraform、Ansible）に強みがあります。Pythonエンジニアとしてキャリアを始めたため、業務は可能な限り自動化しています。"
 
-experience_note: "IT経験11年以上：正社員として6年以上（うちDevOps 5.5年以上）、それ以前に学業と並行して約5年間のフリーランスWeb開発。"
+experience_note: "IT経験11年以上：フルタイム勤務として6年以上（うちDevOps 5.5年以上）、それ以前に学業と並行して約5年間のフリーランスWeb開発。"
 
 experience:
   - dates: "2026/09 – 現在"
@@ -48,21 +48,21 @@ experience:
     employer: NDA
     city: リモート
     bullets:
-      - 4名のDevOpsエンジニアのチームを統括：スプリント計画、タスク配分、コードレビュー、1on1、人事評価。
-      - DevOps部門のエンジニアリング標準を担当：CI規約、共通Helmチャート、アラート設計の規約、ランブック。
-      - "関連事業部向けに、OIDC認証のCIで5つのKubernetesオペレーター（Kafka、ZooKeeper、ClickHouse、MongoDB、Spark）と監視スタックをデプロイ。Grafana CloudをPulumiで管理。"
+      - 4名のDevOpsエンジニアのチームを統括：スプリント計画、タスク配分、コードレビュー、1on1、パフォーマンスレビュー。
+      - DevOps領域のエンジニアリング標準に責任を持つ：CI規約、共通Helmチャート、アラート設計の規約、ランブック。
+      - "子会社の事業部門向けに、OIDC認証のCIで5つのKubernetesオペレーター（Kafka、ZooKeeper、ClickHouse、MongoDB、Spark）と監視スタックをデプロイ。Grafana CloudをPulumiで管理。"
       - "オブザーバビリティ基盤を安定化：Lokiの取り込み制限とストリームアラート、VictoriaMetricsのディスク使用量予測、ingressごとの5xxアラート。"
   - dates: "2025/10 – 2026/08"
     title: シニアDevOpsエンジニア
     employer: NDA
     city: リモート
     bullets:
-      - "主要Webプラットフォームの新フロントエンドへの移行でインフラ面を主導（2026年4月〜9月）：約155のミラードメイン向けにAnsible/Pythonで生成していたingressをHelmチャートに置き換え、testing、本番の順にカナリアリリースを展開。公開テスト用・SEOテスト用ドメインを用意し、トラフィックを100%切り替えて旧ツールを撤去。"
+      - "主要Webプラットフォームの新フロントエンドへの移行でインフラ面を主導（2026年4月〜9月）：約155のミラードメイン向けにAnsible/Pythonで生成していたingressをHelmチャートに置き換え、テスト環境、本番環境の順にカナリアリリースを展開。公開テスト用・SEOテスト用ドメインを用意し、トラフィックを100%切り替えて旧ツールを撤去。"
       - "社内最大のプロジェクトである主要プラットフォームを、半年かけて段階的に共通Helmチャート `backend-application` へ移行：約150のDeployment、50のCronJob、手動・決済ジョブ、pre-installマイグレーション、自動プロモート付きArgo Rollouts 9件、KEDAオートスケーラー27件。リリースが1回のHelm操作で完結し、デプロイの安定性が大きく向上。"
       - "これらのデプロイ向けにCIのガードレールを追加：envとYAMLのリンター、コンシューマー名チェック、ロールアウト失敗時のPodログ出力、Helmロールバックの修正、新チャートでのレビュー環境。"
       - "Node.jsアプリ向けHelmチャート `frontend-application` を作成してフロントエンドを移行。本番の全トラフィックに耐えるようHPAを調整し、新APIのトラフィック低下アラートを追加。"
       - "アラートを整理：重複・不要なルールを削除してアラート数を約40%削減。Kafkaラグを時間で表現し、フラッピングするアラートを調整。決済、インテグレーション、パートナー分析、管理画面のアラート（Kafkaラグ、RabbitMQ、RoadRunner、Temporal、OOM、ジョブ）を担当チームへ直接ルーティング。"
-      - "共通プラットフォームサービスをスケール：VictoriaMetricsクラスター（アクティブ系列約400万、約24万サンプル/秒）、Loki（1日約700GBのログ）、Sentry、Temporal。Proxmox上に自社ハードウェアのGitLabランナーを追加し、制限のある地域のランナーを廃止。"
+      - "共通プラットフォームサービスをスケール：VictoriaMetricsクラスター（アクティブ時系列約400万、約24万サンプル/秒）、Loki（1日約700GBのログ）、Sentry、Temporal。Proxmox上に自社ハードウェアのGitLabランナーを追加し、制限のある地域のランナーを廃止。"
       - "データアクセスのセキュリティを強化：Schema Registryでのスキーマ検証、環境ごとのPostgreSQL分離。"
   - dates: "2023/09 – 2025/10"
     title: DevOpsエンジニア（ミドル）
@@ -71,11 +71,11 @@ experience:
     bullets:
       - "Schema Registry（Avro、full-transitive互換性）付きの専用Strimzi Kafkaクラスターを構築し、主要・パートナープラットフォーム（約100トピック）を旧クラスターからダウンタイムなしで移行：一時的に両クラスターへ二重書き込みし、コンシューマーを切り替えるだけで完了。トピックを専用のコントラクトリポジトリで管理（topics as code）。"
       - "再利用可能なHelmチャート `monitoring-alerts`（PostgreSQL、Redis、RabbitMQ、Kafkaラグ、Kafka Connect、ホスト別5xx）を設計し、50以上のnamespaceで稼働。共通のアラートチャンネルをチームごとのTelegramフォーラムトピック（DevOps、DBA、分析、パートナー、Webサイト）に分割し、各チームのノイズを最大90%削減。"
-      - "分析基盤をゼロから構築：ゼロから本番の全トラフィックまで拡大したSnowplowの行動分析パイプライン（コレクター、GeoIPエンリッチ、Kafka、PostgreSQL）、ZooKeeperとアクセス制御付きのアナリスト向けClickHouseクラスター（現在約10TB）、HA構成のMetabase、dbt付きAirflow。"
+      - "分析基盤をゼロから構築：ゼロから本番の全トラフィックまで拡大したSnowplowの行動分析パイプライン（コレクター、GeoIPエンリッチ、Kafka、PostgreSQL）、ZooKeeperとアクセス制御付きのアナリスト向けClickHouseクラスター（現在約10TB）、PostgreSQL上の状態をバックアップするHA構成のMetabase、dbt付きAirflow。"
       - "ミラードメインの証明書をエンドツーエンドで自動化：全ドメイン共通の1枚の証明書（CIでビルド後に手動アップロード、1回約15分）を廃止し、ドメインごとのLet's Encrypt証明書を並列発行してDDoS対策プロバイダーへ自動アップロード。安全性が向上し、数十枚でも1枚と同じ時間で完了。さらにingress生成、ブロックされたドメインの検出、毎時の有効期限チェックとTelegramレポート。"
       - "オブザーバビリティを拡充：GCPクォータのアラートとダッシュボード、Cloud SQLのアラート（接続数、FDW、レプリケーションスロット）、アプリエラー用のLoki recording rules、SSL期限切れアラート付きの外部blackboxプローブ、障害振り返り用のインシデントダッシュボード。"
-      - "デリバリーを標準化：現在150以上のリポジトリで使われるGitLab CIの共通テンプレート（gitタグによるイメージビルド、Helmデプロイ、Kafka用関数）、数十のサービスで使う共通IPホワイトリスト、namespaceごとのCI用GCP IAMサービスアカウント。"
-      - "20以上のプラットフォームサービスとKubernetesオペレーターを運用（Vault、Harbor、Sentry、Temporal、cert-manager、ChartMuseum、Coroot、imgproxy。Kafka、PostgreSQL、MongoDB、RabbitMQ、Redis、ZooKeeper、Elasticsearch、Cassandra、ClickHouseのオペレーター）：アップグレード、リソースとストレージの調整、アクセスとIPホワイトリスト。"
+      - "デリバリーを標準化：現在150以上のリポジトリで使われるGitLab CIの共通テンプレート（gitタグによるイメージビルド、Helmデプロイ、Kafka用ヘルパー）、数十のサービスで再利用するテンプレート化されたIPホワイトリスト、namespaceごとのCI用GCP IAMサービスアカウント。"
+      - "20以上のプラットフォームサービスとKubernetesオペレーターを運用（Vault、Harbor、Sentry、Temporal、cert-manager、ChartMuseum、Coroot、imgproxy。Kafka、PostgreSQL、MongoDB、RabbitMQ、Redis、ZooKeeper、Elasticsearch、Cassandra、ClickHouseのオペレーター）：アップグレード、リソースとストレージの調整、アクセス権とIPホワイトリスト。"
   - dates: "2021/05 – 2023/08"
     title: DevOpsエンジニア（ジュニア）
     employer: NDA
@@ -84,7 +84,7 @@ experience:
       - "社内VPNをゼロから構築（現在約90ユーザー）：OpenVPN用Ansibleロール、Terraform（後にPulumi）、クライアント設定の自動配布。制限のある地域からのアクセス用にユーザーごとのSSH鍵とトンネル、開発者がVPN経由でローカルのビルドを共通ドメインで公開できるリバースプロキシ。"
       - "サービスのCIをGitLab CIの共通テンプレートへ移行：一意のイメージタグ、YAML・Pythonリンター、約20のプロジェクトへのGitLab Agent for Kubernetes導入。"
       - "最初のKafka基盤（Strimzi、Kafka Connect、Kafka UI）を導入。ClickHouseオペレーターをHelmに移行し、独自のClickHouseバックアップツールを保守。"
-      - Ansibleで外部監視サーバー（Prometheus、Grafana、Blackbox）を構築。独自のRedisエクスポーターと、OOM・リソース制限・CPU stealのアラートを作成。
+      - Ansibleで外部監視サーバー（Prometheus、Grafana、Blackbox）を構築。独自のRedisエクスポーターと、OOM kill・リソース制限・CPU stealのアラートを作成。
   - dates: "2020/06 – 2021/02"
     title: Pythonエンジニア
     employer: SkyDNS
@@ -105,7 +105,7 @@ skills:
     text: "Linux（Debian/Ubuntu）、Proxmox、systemd、SSH、Nginx、OpenVPN"
   - label: "CI/CD・IaC"
     text: "GitLab CI/CD、GitLab Agent、GitLab Runner、Git、Pulumi（Python）、Terraform、Ansible、Docker、docker-compose"
-  - label: "監視"
+  - label: "オブザーバビリティ"
     text: "VictoriaMetrics、Prometheus、Grafana、Grafana Cloud、Alertmanager、Loki、Promtail、Sentry、Coroot、Blackbox exporter、pgwatch2、独自エクスポーター"
   - label: "データ・メッセージング"
     text: "Kafka、Kafka Connect、Schema Registry（Avro）、ClickHouse、PostgreSQL（Cloud SQL）、Redis、RabbitMQ、MongoDB、Cassandra"
@@ -116,7 +116,7 @@ skills:
   - label: "プログラミング"
     text: "Python、Bash、PHP"
   - label: マネジメント
-    text: チームリード、スプリント計画、コードレビュー、1on1、人事評価
+    text: チームリード、スプリント計画、コードレビュー、1on1、パフォーマンスレビュー
 
 education:
   - dates: "2018 – 2019"

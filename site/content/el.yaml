@@ -38,7 +38,7 @@ person:
   linkedin: arseniiyamnii
   telegram: arsenyyamny
 
-summary: "Μηχανικός DevOps με εμπειρία 5,5+ ετών στη λειτουργία παραγωγικής υποδομής μιας διεθνούς πλατφόρμας υψηλού φόρτου στο Google Cloud (GKE): ~130 nodes, ~3.000 pods και 500+ deployments στην παραγωγή, έως ~5k RPS στο ingress. Εξελίχθηκα μέσα στην ίδια εταιρεία από Junior σε Team Lead: από τον Σεπτέμβριο του 2026 ηγούμαι ομάδας τεσσάρων μηχανικών DevOps. Ισχυρό υπόβαθρο σε Kubernetes, Helm, GitLab CI/CD, παρατηρησιμότητα (VictoriaMetrics, Grafana, Loki), ροές γεγονότων (Kafka) και Infrastructure as Code (Pulumi, Terraform, Ansible). Ξεκίνησα ως προγραμματιστής Python, γι' αυτό αυτοματοποιώ ό,τι αγγίζω."
+summary: "Μηχανικός DevOps με εμπειρία 5,5+ ετών στη λειτουργία της υποδομής παραγωγής μιας διεθνούς πλατφόρμας υψηλής κίνησης στο Google Cloud (GKE): ~130 nodes, ~3.000 pods και 500+ deployments στην παραγωγή, έως ~5k RPS στο ingress. Εξελίχθηκα μέσα στην ίδια εταιρεία από Junior σε Team Lead: από τον Σεπτέμβριο του 2026 ηγούμαι ομάδας τεσσάρων μηχανικών DevOps. Ισχυρό υπόβαθρο σε Kubernetes, Helm, GitLab CI/CD, παρατηρησιμότητα (VictoriaMetrics, Grafana, Loki), ροές γεγονότων (Kafka) και Infrastructure as Code (Pulumi, Terraform, Ansible). Ξεκίνησα ως προγραμματιστής Python, γι' αυτό αυτοματοποιώ ό,τι αγγίζω."
 
 experience_note: "11+ χρόνια στην πληροφορική: 6+ χρόνια πλήρους απασχόλησης (από αυτά 5,5+ στο DevOps), και πριν από αυτά ~5 χρόνια freelance ανάπτυξης ιστοσελίδων παράλληλα με τις σπουδές."
 
@@ -51,37 +51,37 @@ experience:
       - "Ηγούμαι ομάδας 4 μηχανικών DevOps: σχεδιασμός sprint, κατανομή εργασιών, code review, συναντήσεις 1:1 και αξιολογήσεις απόδοσης."
       - "Είμαι υπεύθυνος για τα τεχνικά πρότυπα της ομάδας DevOps: CI contracts, κοινά Helm charts, κανόνες ειδοποιήσεων, runbooks."
       - "Ανέπτυξα 5 Kubernetes operators (Kafka, ZooKeeper, ClickHouse, MongoDB, Spark) και τη στοίβα monitoring για θυγατρική επιχειρηματική μονάδα μέσω CI με OIDC· διαχείριση του Grafana Cloud με Pulumi."
-      - "Σταθεροποίησα τη στοίβα παρατηρησιμότητας: όρια και ειδοποιήσεις Loki, πρόβλεψη χώρου δίσκου VictoriaMetrics, ειδοποιήσεις 5xx ανά ingress."
+      - "Σταθεροποίησα τη στοίβα παρατηρησιμότητας: όρια ingestion και ειδοποιήσεις για streams στο Loki, πρόβλεψη χώρου δίσκου VictoriaMetrics, ειδοποιήσεις 5xx ανά ingress."
   - dates: Οκτ 2025 – Αύγ 2026
     title: Senior DevOps Engineer
     employer: NDA
     city: Εξ αποστάσεως
     bullets:
-      - "Ηγήθηκα του σκέλους υποδομής στη μετάβαση της κύριας πλατφόρμας σε νέο frontend (Απρ–Σεπ 2026): Helm chart αντί για Ansible/Python ingress για ~155 mirror domains, canary releases σε testing και παραγωγή, domains δοκιμών και SEO, μεταφορά του 100% της κίνησης και αφαίρεση των παλιών εργαλείων."
-      - "Μετέφερα σταδιακά μέσα σε έξι μήνες την κύρια πλατφόρμα, το μεγαλύτερο έργο της εταιρείας, στο κοινό Helm chart `backend-application`: ~150 deployments, 50 CronJobs, εργασίες πληρωμών, migrations, 9 Argo Rollouts με αυτόματο promotion και 27 autoscalers KEDA. Κάθε release είναι πλέον μία ενέργεια Helm, άρα πιο σταθερό."
-      - "Δικλίδες ασφαλείας στο CI: linters για env και YAML, έλεγχος ονομάτων consumers, logs των pods σε αποτυχημένο rollout, διορθωμένο Helm rollback, review stands."
+      - "Ηγήθηκα του σκέλους υποδομής στη μετάβαση της κύριας πλατφόρμας σε νέο frontend (Απρ–Σεπ 2026): Helm chart αντί για τη δημιουργία ingress με Ansible/Python για ~155 mirror domains, canary releases πρώτα σε testing και μετά στην παραγωγή, δημόσια test και SEO-test domains, μεταφορά του 100% της κίνησης και αφαίρεση των παλιών εργαλείων."
+      - "Μετέφερα σταδιακά μέσα σε έξι μήνες την κύρια πλατφόρμα, το μεγαλύτερο έργο της εταιρείας, στο κοινό Helm chart `backend-application`: ~150 deployments, 50 CronJobs, χειροκίνητες εργασίες και εργασίες πληρωμών, pre-install migrations, 9 Argo Rollouts με αυτόματο promotion και 27 autoscalers KEDA. Το release είναι πλέον μία ενέργεια Helm, και τα deployments έγιναν αισθητά πιο σταθερά."
+      - "Δικλίδες ασφαλείας στο CI: linters για env και YAML, έλεγχος ονομάτων consumers, logs των pods σε αποτυχημένο rollout, διορθωμένο Helm rollback, περιβάλλοντα review στα νέα charts."
       - "Δημιούργησα το Helm chart `frontend-application` για εφαρμογές Node.js και μετέφερα σε αυτό το frontend· ρύθμισα το HPA για όλη την κίνηση παραγωγής και ειδοποιήσεις για πτώση κίνησης στο νέο API."
-      - "Εξυγίανση ειδοποιήσεων: αφαίρεσα διπλές και παρωχημένες ειδοποιήσεις (~40% λιγότερες), lag Kafka σε χρόνο, ρύθμιση flapping ειδοποιήσεων και απευθείας δρομολόγηση στις ομάδες πληρωμών, integrations, partner analytics και admin."
-      - "Κλιμάκωσα κοινές υπηρεσίες: VictoriaMetrics (~4M ενεργές σειρές, ~240k δείγματα/s), Loki (~700 GB logs ημερησίως), Sentry, Temporal· πρόσθεσα hardware GitLab runners σε Proxmox και απέσυρα runners από περιοχή με περιορισμούς."
+      - "Εξυγίανση ειδοποιήσεων: αφαίρεσα διπλές και παρωχημένες ειδοποιήσεις (~40% λιγότερες), έκφραση του Kafka lag σε χρόνο, ρύθμιση των flapping ειδοποιήσεων και δρομολόγηση των ειδοποιήσεων για πληρωμές, integrations, partner analytics και admin (Kafka lag, RabbitMQ, RoadRunner, Temporal, OOM, jobs) απευθείας στις υπεύθυνες ομάδες."
+      - "Κλιμάκωσα κοινές υπηρεσίες: VictoriaMetrics (~4M ενεργές σειρές, ~240k δείγματα/s), Loki (~700 GB logs ημερησίως), Sentry, Temporal· πρόσθεσα on-prem GitLab runners σε δικό μας hardware (Proxmox) και απέσυρα runners από περιοχή με περιορισμούς."
       - "Ασφάλεια πρόσβασης στα δεδομένα: validation σχημάτων στο Schema Registry και διαχωρισμός PostgreSQL ανά περιβάλλον."
   - dates: Σεπ 2023 – Οκτ 2025
     title: DevOps Engineer (Middle)
     employer: NDA
     city: Εξ αποστάσεως
     bullets:
-      - "Έστησα αποκλειστικό cluster Strimzi Kafka με Schema Registry (Avro, full-transitive) και μετέφερα σε αυτό την κύρια και την partner πλατφόρμα (~100 topics) χωρίς διακοπή λειτουργίας: προσωρινή διπλή εγγραφή δεδομένων και απλή εναλλαγή των consumers· topics σε ξεχωριστό repository-συμβόλαιο (topics as code)."
+      - "Έστησα αποκλειστικό cluster Strimzi Kafka με Schema Registry (Avro, συμβατότητα full transitive) και μετέφερα σε αυτό την κύρια και την partner πλατφόρμα (~100 topics) χωρίς διακοπή λειτουργίας: προσωρινή διπλή εγγραφή δεδομένων και απλή εναλλαγή των consumers· topics σε ξεχωριστό repository-συμβόλαιο (topics as code)."
       - "Σχεδίασα επαναχρησιμοποιήσιμο Helm chart `monitoring-alerts` (PostgreSQL, Redis, RabbitMQ, Kafka lag, Kafka Connect, 5xx ανά host) σε 50+ namespaces· χώρισα το κοινό κανάλι ειδοποιήσεων σε θέματα Telegram forum ανά ομάδα (DevOps, DBA, analytics, partner, website), μειώνοντας τον θόρυβο κάθε ομάδας έως και 90%."
-      - "Δημιούργησα από το μηδέν τη στοίβα ανάλυσης: pipeline Snowplow από το μηδέν έως πλήρη κίνηση παραγωγής (collector, GeoIP, Kafka, PostgreSQL), cluster ClickHouse για αναλυτές (σήμερα ~10 TB) με ZooKeeper και έλεγχο πρόσβασης, Metabase σε HA, Airflow με dbt."
+      - "Δημιούργησα από το μηδέν τη στοίβα ανάλυσης: pipeline Snowplow από το μηδέν έως πλήρη κίνηση παραγωγής (collector, GeoIP enrichment, Kafka, PostgreSQL), cluster ClickHouse για αναλυτές (σήμερα ~10 TB) με ZooKeeper και έλεγχο πρόσβασης, Metabase σε HA με αντίγραφα ασφαλείας της κατάστασης σε PostgreSQL, Airflow με dbt."
       - "Πλήρης αυτοματοποίηση πιστοποιητικών για τα mirror domains: αντί για ένα κοινό πιστοποιητικό για όλα (build στο CI και χειροκίνητο ανέβασμα, ~15 λεπτά), ξεχωριστό πιστοποιητικό Let's Encrypt ανά domain, με παράλληλη έκδοση και αυτόματο ανέβασμα στον πάροχο anti-DDoS: ασφαλέστερο, και δεκάδες πιστοποιητικά σε χρόνο ενός. Επίσης δημιουργία ingress, εντοπισμός μπλοκαρισμένων domains, ωριαίος έλεγχος λήξης, αναφορές στο Telegram."
-      - "Παρατηρησιμότητα: quotas του GCP, ειδοποιήσεις Cloud SQL (συνδέσεις, FDW, replication slots), recording rules Loki για σφάλματα, blackbox probes με λήξη SSL, dashboards για post-mortems."
+      - "Επέκτεινα την παρατηρησιμότητα: ειδοποιήσεις και dashboards για τα quotas του GCP, ειδοποιήσεις Cloud SQL (συνδέσεις, FDW, replication slots), recording rules Loki για σφάλματα εφαρμογών, εξωτερικά blackbox probes με ειδοποιήσεις λήξης SSL, dashboards για post-mortems."
       - "Τυποποίησα την παράδοση λογισμικού: κοινά templates GitLab CI που χρησιμοποιούν πλέον 150+ repositories (build images ανά git tag, Helm deploy, βοηθητικές συναρτήσεις Kafka), ενιαία IP whitelist για δεκάδες υπηρεσίες, λογαριασμοί GCP IAM ανά namespace για το CI."
-      - "Λειτουργία 20+ υπηρεσιών πλατφόρμας και Kubernetes operators (Vault, Harbor, Sentry, Temporal, cert-manager, ChartMuseum, Coroot· operators για Kafka, PostgreSQL, MongoDB, RabbitMQ, Redis, ZooKeeper, Elasticsearch, Cassandra, ClickHouse): αναβαθμίσεις, πόροι, αποθήκευση, πρόσβαση."
+      - "Λειτουργία 20+ υπηρεσιών πλατφόρμας και Kubernetes operators (Vault, Harbor, Sentry, Temporal, cert-manager, ChartMuseum, Coroot, imgproxy· operators για Kafka, PostgreSQL, MongoDB, RabbitMQ, Redis, ZooKeeper, Elasticsearch, Cassandra, ClickHouse): αναβαθμίσεις, ρύθμιση πόρων και αποθήκευσης, πρόσβαση και IP whitelists."
   - dates: Μάι 2021 – Αύγ 2023
     title: DevOps Engineer (Junior)
     employer: NDA
     city: Αικατερίνμπουργκ / εξ αποστάσεως
     bullets:
-      - "Δημιούργησα από το μηδέν το εταιρικό VPN (σήμερα ~90 χρήστες): ρόλος Ansible για OpenVPN, Terraform (αργότερα Pulumi), αυτόματη διανομή ρυθμίσεων· προσωπικά κλειδιά SSH και tunnels για πρόσβαση από περιοχές με περιορισμούς· reverse proxy για να δοκιμάζουν οι developers τοπικό κώδικα σε κοινό domain μέσω VPN."
+      - "Δημιούργησα από το μηδέν το εταιρικό VPN (σήμερα ~90 χρήστες): ρόλος Ansible για OpenVPN, Terraform (αργότερα Pulumi), αυτόματη διανομή ρυθμίσεων· προσωπικά κλειδιά SSH και tunnels για πρόσβαση από περιοχές με περιορισμούς· reverse proxy για να δοκιμάζουν οι developers τοπικά builds σε κοινό domain μέσω VPN."
       - "Μετέφερα το CI των υπηρεσιών σε κοινά templates GitLab CI: μοναδικά tags εικόνων, linters YAML και Python, GitLab Agent για Kubernetes σε ~20 έργα."
       - "Εγκατέστησα την πρώτη στοίβα Kafka (Strimzi, Kafka Connect, Kafka UI)· μετέφερα τον ClickHouse operator σε Helm και συντηρούσα δικό μας εργαλείο αντιγράφων ασφαλείας ClickHouse."
       - Έστησα εξωτερικό διακομιστή παρακολούθησης (Prometheus, Grafana, Blackbox) με Ansible· έγραψα δικό μου Redis exporter και ειδοποιήσεις για OOM kills, όρια πόρων και CPU steal.
@@ -90,8 +90,8 @@ experience:
     employer: SkyDNS
     city: Αικατερίνμπουργκ, Ρωσία
     text: >-
-      Υπηρεσία DNS filtering και ασφάλειας διαδικτύου στο cloud. Μετέφερα το έργο σε docker-compose
-      για τοπική ανάπτυξη και ανέπτυξα υπηρεσία ανάλυσης δεδομένων NoSQL. Η δουλειά με Docker και
+      Υπηρεσία DNS filtering και ασφάλειας διαδικτύου στο cloud. Μετέφερα το έργο σε containers με docker-compose
+      για τοπική ανάπτυξη και ανέπτυξα υπηρεσία parsing δεδομένων από βάση NoSQL. Η δουλειά με Docker και
       Kubernetes εδώ με οδήγησε στο DevOps.
   - dates: 2015 – Μάι 2020
     title: Full-Stack προγραμματιστής (freelance)
@@ -111,10 +111,10 @@ skills:
   - label: "CI/CD & IaC"
     text: "GitLab CI/CD, GitLab Agent, GitLab Runner, Git, Pulumi (Python), Terraform, Ansible, Docker, docker-compose"
   - label: "Παρατηρησιμότητα"
-    text: "VictoriaMetrics, Prometheus, Grafana, Grafana Cloud, Alertmanager, Loki, Promtail, Sentry, Coroot, Blackbox exporter, pgwatch2, δικοί μου exporters"
-  - label: "Δεδομένα"
+    text: "VictoriaMetrics, Prometheus, Grafana, Grafana Cloud, Alertmanager, Loki, Promtail, Sentry, Coroot, Blackbox exporter, pgwatch2, custom exporters"
+  - label: "Δεδομένα & messaging"
     text: "Kafka, Kafka Connect, Schema Registry (Avro), ClickHouse, PostgreSQL (Cloud SQL), Redis, RabbitMQ, MongoDB, Cassandra"
-  - label: "Αναλυτική"
+  - label: "Πλατφόρμα δεδομένων"
     text: "Airflow, dbt, Spark, Temporal, Metabase, Snowplow, DataLens"
   - label: "Δίκτυα"
     text: "NGINX Ingress, Traefik, Cloudflare, CDN/anti-DDoS, Let's Encrypt, Vault, OIDC, IP whitelisting"
@@ -147,6 +147,6 @@ languages:
   - label: Λευκορωσικά
     text: "Μέσο επίπεδο (B1)"
   - label: Ελληνικά
-    text: "Τα μαθαίνω (αρχάριο επίπεδο)"
+    text: "Σε εκμάθηση (αρχάριο επίπεδο)"
   - label: Ιαπωνικά
     text: "Αρχάριο επίπεδο (A1)"

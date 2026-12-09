@@ -7,7 +7,7 @@ ui:
   source: LaTeX source
   loading: Loading TeX engine…
   compiling: Compiling with XeLaTeX…
-  cached: First visit downloads the TeX engine, later visits are cached.
+  cached: On the first visit the TeX engine is downloaded; later visits use the cache.
   failed: LaTeX compilation failed — see the log below
   hint: "The CV is compiled from LaTeX right in your browser. “Edit” opens the data behind it."
   edit: "Edit"
@@ -38,7 +38,7 @@ person:
   linkedin: arseniiyamnii
   telegram: arsenyyamny
 
-summary: "DevOps engineer with 5.5+ years of hands-on experience running production infrastructure of a high-load international platform on Google Cloud (GKE): ~130 nodes, ~3,000 pods and 500+ deployments in production, up to ~5k RPS at the ingress. Grew inside one company from Junior to Team Lead: since September 2026 I lead a team of four DevOps engineers. Strong background in Kubernetes, Helm, GitLab CI/CD, observability (VictoriaMetrics, Grafana, Loki), event streaming (Kafka) and Infrastructure as Code (Pulumi, Terraform, Ansible). Started as a Python developer, so I automate everything I touch."
+summary: "DevOps engineer with 5.5+ years of hands-on experience running the production infrastructure of a high-traffic international platform on Google Cloud (GKE): ~130 nodes, ~3,000 pods and 500+ deployments in production, up to ~5k RPS at the ingress. Grew within one company from Junior to Team Lead: since September 2026, I have led a team of four DevOps engineers. Strong background in Kubernetes, Helm, GitLab CI/CD, observability (VictoriaMetrics, Grafana, Loki), event streaming (Kafka) and Infrastructure as Code (Pulumi, Terraform, Ansible). Started as a Python developer, so I automate everything I touch."
 
 experience_note: "11+ years in IT: 6+ years of full-time employment (5.5+ of them in DevOps), preceded by ~5 years of freelance web development alongside university."
 
@@ -50,28 +50,28 @@ experience:
     bullets:
       - "Lead a team of 4 DevOps engineers: sprint planning, task distribution, code review, 1:1s and performance reviews."
       - "Own engineering standards of the DevOps function: CI contracts, shared Helm charts, alerting conventions, runbooks."
-      - "Deployed 5 Kubernetes operators (Kafka, ZooKeeper, ClickHouse, MongoDB, Spark) and the monitoring stack for a sister business unit through OIDC-authenticated CI; manage Grafana Cloud with Pulumi."
+      - "Deployed 5 Kubernetes operators (Kafka, ZooKeeper, ClickHouse, MongoDB, Spark) and the monitoring stack for a subsidiary business unit through OIDC-authenticated CI; manage Grafana Cloud with Pulumi."
       - "Stabilised the observability stack: Loki ingestion limits and stream alerts, VictoriaMetrics disk-usage forecasting, per-ingress 5xx alerting."
   - dates: Oct 2025 – Aug 2026
     title: Senior DevOps Engineer
     employer: NDA
     city: Remote
     bullets:
-      - "Drove the infrastructure side of the main web platform's move to a new frontend (Apr–Sep 2026): replaced Ansible/Python ingress generation for ~155 mirror domains with a Helm chart, rolled out canary releases on testing and then in production, set up public test and SEO-test domains, switched 100% of traffic and removed the legacy tooling."
+      - "Drove the infrastructure side of the main web platform's move to a new frontend (Apr–Sep 2026): replaced Ansible/Python ingress generation for ~155 mirror domains with a Helm chart, rolled out canary releases in testing and then in production, set up public test and SEO-test domains, switched 100% of traffic and removed the legacy tooling."
       - "Migrated the main platform, the company's largest project, to the shared `backend-application` Helm chart in stages over six months: ~150 deployments, 50 CronJobs, manual and payment jobs, pre-install migrations, 9 Argo Rollouts with automatic promotion and 27 KEDA autoscalers. A release is now a single Helm action, which made deployments noticeably more stable."
-      - "Added CI guardrails for these deployments: env and YAML linters, consumer-name checks, pod logs printed on failed rollouts, a fixed Helm rollback and review stands on the new charts."
+      - "Added CI guardrails for these deployments: env and YAML linters, consumer-name checks, pod logs printed on failed rollouts, a fixed Helm rollback and review environments on the new charts."
       - "Created the `frontend-application` Helm chart for Node.js apps and migrated the frontend to it; tuned HPA to carry full production traffic and added low-traffic alerts for the new API."
       - "Cleaned up alerting: removed duplicate and obsolete rules (~40% fewer alerts), expressed Kafka lag in time, tuned flapping alerts and routed payment, integration, partner-analytics and admin alerts (Kafka lag, RabbitMQ, RoadRunner, Temporal, OOM, jobs) straight to the owning teams."
-      - "Scaled shared platform services: the VictoriaMetrics cluster (~4M active series, ~240k samples/s), Loki (~700 GB of logs per day), Sentry, Temporal; added on-prem hardware GitLab runners on Proxmox and retired runners in a restricted region."
+      - "Scaled shared platform services: the VictoriaMetrics cluster (~4M active series, ~240k samples/s), Loki (~700 GB of logs per day), Sentry, Temporal; added on-premises GitLab runners on our own Proxmox hardware and retired runners in a restricted region."
       - "Hardened data access: schema validation in Schema Registry and per-environment PostgreSQL separation."
   - dates: Sep 2023 – Oct 2025
     title: DevOps Engineer (Middle)
     employer: NDA
     city: Remote
     bullets:
-      - "Built a dedicated Strimzi Kafka cluster with Schema Registry (Avro, full-transitive compatibility) and migrated the main and partner platforms (~100 topics) off the legacy cluster with zero downtime: data was temporarily written to both clusters, then consumers simply switched over; moved topics to a topics-as-code contract repository."
+      - "Built a dedicated Strimzi Kafka cluster with Schema Registry (Avro, full transitive compatibility) and migrated the main and partner platforms (~100 topics) off the legacy cluster with zero downtime: data was temporarily written to both clusters, then consumers simply switched over; moved topics to a topics-as-code contract repository."
       - "Designed the reusable `monitoring-alerts` Helm chart (PostgreSQL, Redis, RabbitMQ, Kafka lag, Kafka Connect, per-host 5xx), deployed in 50+ namespaces; split the single shared alert channel into per-team Telegram forum topics (DevOps, DBA, analytics, partner, website), cutting noise for each team by up to 90%."
-      - "Built the analytics stack from scratch: a Snowplow behavioural pipeline taken from zero to full production traffic (collector, GeoIP enrichment, Kafka, PostgreSQL), a ClickHouse cluster for data analysts (now ~10 TB) with ZooKeeper and access control, Metabase in HA with backed-up PostgreSQL state, Airflow with dbt."
+      - "Built the analytics stack from scratch: a Snowplow behavioural pipeline scaled from zero to full production traffic (collector, GeoIP enrichment, Kafka, PostgreSQL), a ClickHouse cluster for data analysts (now ~10 TB) with ZooKeeper and access control, Metabase in HA with backed-up PostgreSQL state, Airflow with dbt."
       - "Automated mirror-domain certificates end to end: replaced one shared certificate for all domains (built in CI, then uploaded by hand, ~15 min per run) with a separate Let's Encrypt certificate per domain, issued in parallel and uploaded to the anti-DDoS provider automatically: safer, and dozens of certificates take as long as one. Plus ingress generation, banned-domain detection, hourly expiry checks and Telegram reports."
       - "Extended observability: GCP quota alerts and dashboards, Cloud SQL alerts (connections, FDW, replication slots), Loki recording rules for application errors, external blackbox probes with SSL-expiry alerts, incident dashboards for post-mortems."
       - "Standardised delivery: shared GitLab CI templates now used by 150+ repositories (image builds by git tag, Helm deploy, Kafka helpers), one templated IP whitelist reused by dozens of services, per-namespace GCP IAM service accounts for CI."
@@ -81,7 +81,7 @@ experience:
     employer: NDA
     city: Yekaterinburg / Remote
     bullets:
-      - "Built the corporate VPN from scratch (~90 users today): OpenVPN Ansible role, Terraform (later Pulumi), automated client configs; per-user SSH keys and tunnels for access from restricted regions; a reverse proxy that lets developers expose local builds on a shared domain over the VPN."
+      - "Built the corporate VPN from scratch (~90 users today): OpenVPN Ansible role, Terraform (later Pulumi), automated client config delivery; per-user SSH keys and tunnels for access from restricted regions; a reverse proxy that lets developers expose local builds on a shared domain over the VPN."
       - "Moved services' CI onto shared GitLab CI templates: unique image tags, YAML and Python linters, GitLab Agent for Kubernetes rolled out to ~20 projects."
       - "Deployed the first Kafka stack (Strimzi, Kafka Connect, Kafka UI); moved the ClickHouse operator to Helm and maintained a custom ClickHouse backup tool."
       - Set up an external monitoring server (Prometheus, Grafana, Blackbox) with Ansible; wrote a custom Redis exporter and alerts for OOM kills, resource limits and CPU steal.
@@ -91,8 +91,8 @@ experience:
     city: Yekaterinburg, Russia
     text: >-
       Cloud DNS filtering and internet security service. Containerised the project with docker-compose
-      for local development and built a NoSQL data parsing service. Working with Docker and Kubernetes
-      here made me switch my career to DevOps.
+      for local development and built a service that parses data from NoSQL storage. Working with Docker and Kubernetes
+      here led me to switch to DevOps.
   - dates: 2015 – May 2020
     title: Freelance Full-Stack Developer
     employer: Self-employed
@@ -143,7 +143,7 @@ languages:
   - label: Russian
     text: Native
   - label: English
-    text: "Upper-Intermediate (B2): fluent conversation, English used daily at work"
+    text: "Upper-Intermediate (B2): conversationally fluent, English used daily at work"
   - label: Belarusian
     text: "Intermediate (B1)"
   - label: Greek
